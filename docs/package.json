@@ -1,0 +1,19 @@
+{
+  "name": "docs",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "api:sync": "cd .. && zig build docs && rm -rf docs/public/api && mkdir -p docs/public/api && cp -R zig-out/docs/. docs/public/api/",
+    "dev": "bun run api:sync && astro dev",
+    "start": "bun run dev",
+    "build": "bun run api:sync && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.38.5",
+    "astro": "^6.2.2",
+    "sharp": "^0.34.5",
+    "starlight-theme-nova": "^0.11.9"
+  }
+}
